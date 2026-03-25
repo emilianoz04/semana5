@@ -1,0 +1,8 @@
+*.dat
+*.pdf
+*.lock
+./vendor/*
+/vendor/*
+/fpdf/*
+./fpdf/*
+
