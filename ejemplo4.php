@@ -1,5 +1,5 @@
 <?php
-require('./fpdf/fpdf.php');
+require('./vendor/autoload.php');
 class PDF extends FPDF
 {
 // Cabecera de página
@@ -21,6 +21,13 @@ function Header()
     $this->Cell(100,10,'Listado de Libros de la tabla Biblio.dat',1,0,'C');
     // Salto de línea
     $this->Ln(20);
+
+    // 👇 AGREGAR ESTO
+    $this->SetFont('Arial','B',10);
+    $this->Cell(60,10,'Titulo',1,0,'C');
+    $this->Cell(70,10,'Autor',1,0,'C');
+    $this->Cell(60,10,'Rubro',1,0,'C');
+    $this->Cell(50,10,'Editorial',1,1,'C');
 }
 
 // Pie de página
@@ -38,7 +45,7 @@ function Footer()
 
 $pdf = new PDF();
 $pdf->AliasNbPages();
-$pdf->AddPage('P','A4');
+$pdf->AddPage('L','A4');
 $pdf->SetFont('Arial','',8);
 
 
@@ -60,7 +67,8 @@ if (($handle = fopen($archivoCSV, "r")) !== false) {
 
         $pdf->Cell(60,12,substr($detalle,0,30),1,0,'C');
 	    $pdf->Cell(70,12,utf8_decode($autor),1,0,'C');
-	    $pdf->Cell(60,12,utf8_decode($rubro),1,1,'C');
+	    $pdf->Cell(60,12,utf8_decode($rubro),1,0,'C');
+        $pdf->Cell(50,12,utf8_decode($editorial),1,1,'C');
     }
 
     fclose($handle);
